@@ -1,8 +1,6 @@
 package main
 
-import (
-	"advent2025/day8"
-)
+import "advent2025/day9"
 
 func main() {
 	// day1.Run()
@@ -12,5 +10,6 @@ func main() {
 	// day5.Run()
 	// day6.Run()
 	// day7.Run()
-	day8.Run()
+	// day8.Run()
+	day9.Run()
 }
