@@ -1,10 +1,10 @@
 package main
 
-import "advent2026/day1"
+import "advent2026/day2"
 
 func main() {
-	day1.Run()
-	// day2.Run()
+	// day1.Run()
+	day2.Run()
 	// day3.Run()
 	// day4.Run()
 	// day5.Run()
