@@ -6,33 +6,16 @@ import (
 )
 
 func Run() {
-	const (
-		DAY          = "3"
-		INPUT_URL    = "https://adventofcode.com/2026/day/" + DAY + "/input"
-		SAMPLE_FILE  = "day" + DAY + "/sample.txt"
-		SAMPLE_FILE1 = "day" + DAY + "/sample1.txt"
-		SAMPLE_FILE2 = "day" + DAY + "/sample2.txt"
-		SAMPLE_FILE3 = "day" + DAY + "/sample3.txt"
-		INPUT_FILE   = "day" + DAY + "/input.txt"
+	utils.RunTemplate(
+		3,
+		utils.ParseToRune2D,
+		part1,
+		"input.txt",
+		"sample.txt",
+		"sample1.txt",
+		"sample2.txt",
+		"sample3.txt",
 	)
-	fmt.Printf("================= DAY %s =================\n", DAY)
-	fmt.Println("   Sample:")
-	content := utils.ReadInputFromFile(SAMPLE_FILE)
-	input := utils.ParseToRune2D(content)
-	part1(input)
-	content = utils.ReadInputFromFile(SAMPLE_FILE1)
-	input = utils.ParseToRune2D(content)
-	part1(input)
-	content = utils.ReadInputFromFile(SAMPLE_FILE2)
-	input = utils.ParseToRune2D(content)
-	part1(input)
-	content = utils.ReadInputFromFile(SAMPLE_FILE3)
-	input = utils.ParseToRune2D(content)
-	part1(input)
-	fmt.Println("   Actual:")
-	content = utils.ReadInputFromFile(INPUT_FILE)
-	input = utils.ParseToRune2D(content)
-	part1(input)
 }
 
 type Coords struct {

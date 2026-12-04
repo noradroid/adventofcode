@@ -1,8 +1,10 @@
 package utils
 
 import (
+	"fmt"
 	"log"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -14,6 +16,32 @@ func ReadInputFromFile(fileName string) string {
 	cont := string(content)
 
 	return cont
+}
+
+func RunTemplate[T any](
+	DAY int,
+	parser func(string) T,
+	solver func(T),
+	inputFileName string,
+	sampleFileNames ...string,
+) {
+	_ = "https://adventofcode.com/2026/day/" + strconv.Itoa(DAY) + "/input"
+	files := []string{}
+	for _, name := range sampleFileNames {
+		files = append(files, "day"+strconv.Itoa(DAY)+"/"+name)
+	}
+	INPUT_FILE := "day" + strconv.Itoa(DAY) + "/" + inputFileName
+	fmt.Printf("================= DAY %d =================\n", DAY)
+	fmt.Println("   Sample:")
+	for _, file := range files {
+		content := ReadInputFromFile(file)
+		input := parser(content)
+		solver(input)
+	}
+	fmt.Println("   Actual:")
+	content := ReadInputFromFile(INPUT_FILE)
+	input := parser(content)
+	solver(input)
 }
 
 func ParseToRune2D(input string) [][]rune {
